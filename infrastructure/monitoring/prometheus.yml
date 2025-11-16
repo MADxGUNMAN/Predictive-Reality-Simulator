@@ -1,0 +1,43 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'timeflow-production'
+    environment: 'production'
+
+scrape_configs:
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['api-gateway:8000']
+    metrics_path: '/metrics'
+    
+  - job_name: 'prediction-engine'
+    static_configs:
+      - targets: ['prediction-engine:8002']
+    metrics_path: '/metrics'
+    
+  - job_name: 'data-ingestion'
+    static_configs:
+      - targets: ['data-ingestion:8001']
+    metrics_path: '/metrics'
+    
+  - job_name: 'alert-service'
+    static_configs:
+      - targets: ['alert-service:8003']
+    metrics_path: '/metrics'
+  
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+  
+  - job_name: 'kafka'
+    static_configs:
+      - targets: ['kafka:9092']
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+rule_files:
+  - 'alert_rules.yml'
